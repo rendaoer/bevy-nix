@@ -16,19 +16,17 @@
 ### 创建新项目
 
 ```nu
-# 从本地路径创建
-nix flake new -t /home/dao/Projects/bevy-game my-bevy-game
+# 从 GitHub 模板创建
+nix flake new -t github:rendaoer/bevy-nix my-bevy-game
 
-# 或从远程仓库创建（替换为你的仓库地址）
-nix flake new -t github:<username>/<repo> my-bevy-game
+# 或从本地路径创建
+nix flake new -t /home/dao/Projects/bevy-game my-bevy-game
 ```
 
 ### 在已有空目录中初始化
 
 ```nu
-nix flake init -t /home/dao/Projects/bevy-game
-# 或
-nix flake init -t github:<username>/<repo>
+nix flake init -t github:rendaoer/bevy-nix
 ```
 
 ## 初始化后步骤
