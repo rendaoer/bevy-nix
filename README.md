@@ -15,17 +15,13 @@
 
 ### 创建新项目
 
-```nu
-# 从 GitHub 模板创建
+```sh
 nix flake new -t github:rendaoer/bevy-nix my-bevy-game
-
-# 或从本地路径创建
-nix flake new -t /home/dao/Projects/bevy-game my-bevy-game
 ```
 
 ### 在已有空目录中初始化
 
-```nu
+```sh
 nix flake init -t github:rendaoer/bevy-nix
 ```
 
@@ -33,19 +29,19 @@ nix flake init -t github:rendaoer/bevy-nix
 
 1. 编辑 `Cargo.toml`，修改 `package.name`（`flake.nix` 会自动读取该名称与版本号）。
 2. 进入开发环境：
-   ```nu
+   ```sh
    # 使用 direnv 自动加载
    direnv allow
 
    # 或手动进入开发 shell
-   nix develop -c nu
+   nix develop
    ```
 3. 运行项目（首次运行会自动生成 `Cargo.lock`）：
-   ```nu
+   ```sh
    cargo run
    ```
 4. 构建独立 Release 包（需已生成 `Cargo.lock` 且纳入版本控制）：
-   ```nu
+   ```sh
    nix build
    ```
 

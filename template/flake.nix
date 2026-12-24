@@ -83,7 +83,7 @@
 
                 # winit / wgpu 通过 dlopen 动态加载图形和窗口库
                 LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath runtimeLibs;
-                # 供 rust-analyzer (如 Helix) 定位标准库源码
+                # 供 rust-analyzer 定位标准库源码
                 RUST_SRC_PATH = "${rustToolchain}/lib/rustlib/src/rust/library";
               };
         }
