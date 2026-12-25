@@ -117,8 +117,14 @@
             buildInputs = runtimeLibs;
 
             postInstall = ''
+              if [ -d assets ]; then
+                mkdir -p $out/share/${cargoToml.package.name}
+                cp -r assets $out/share/${cargoToml.package.name}/assets
+              fi
+
               wrapProgram $out/bin/${cargoToml.package.name} \
-                --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath runtimeLibs}
+                --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath runtimeLibs} \
+                --set-default BEVY_ASSET_ROOT $out/share/${cargoToml.package.name}
             '';
           };
         }

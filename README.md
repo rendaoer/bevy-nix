@@ -56,6 +56,9 @@ nix flake init -t github:rendaoer/bevy-nix
     ├── .gitignore
     ├── Cargo.toml
     ├── flake.nix
+    ├── assets/
+    │   └── .gitkeep
     └── src/
+        ├── dev_tools.rs
         └── main.rs
 ```
